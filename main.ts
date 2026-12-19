@@ -1,0 +1,14 @@
+import { mkdirSync, writeFileSync } from "node:fs";
+const title = "Velvet Lobby: Vanilla-Coffee Room Scent";
+const ingredients = "Use 28g whole medium-roast coffee beans, lightly cracked; 1 split vanilla pod, seeds scraped; 5g cocoa nibs; 4 bruised cardamom pods; 6g orange peel, pith trimmed; 8g muscovado sugar; 0.5g salt; 600ml water.";
+const stepOne = "1. Dry-warm beans, nibs, cardamom and peel in a dry pan on low 90 seconds, shaking, until glossy.";
+const stepTwo = "2. Add water, vanilla (pod and seeds), sugar and salt; hold at a bare simmer, uncovered, 12 minutes.";
+const stepThree = "3. Rest off heat 10 minutes, strain into a wide ceramic bowl; rewarm gently once to refresh.";
+const safety = "Room scent only: never on skin, no solvents, never leave simmering unattended.";
+const scent = "Scent: orange lifts first, creamy vanilla folds through soft coffee, cardamom-cocoa warms the finish - a quiet hotel lobby after espresso.";
+const entry = [title, ingredients, stepOne, stepTwo, stepThree, safety, scent].join("\n") + "\n";
+if (entry.length < 1 || entry.length > 800) throw new Error(`entry length ${entry.length} outside 1-800`);
+mkdirSync("/output", { recursive: true });
+writeFileSync("/output/entry.txt", entry, "utf8");
+console.log(entry);
+console.log("chars:", entry.length);
